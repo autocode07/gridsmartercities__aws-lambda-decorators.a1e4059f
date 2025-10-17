@@ -1,0 +1,7 @@
+bandit
+boto3
+coverage
+prospector
+PyJWT
+pylint_quotes
+schema
