@@ -36,7 +36,7 @@ def decode(annotation, value):
             return value[int(annotation)]
 
         module_name = sys.modules[__name__]
-        func_name = DECODE_FUNC_NAME % annotation
+        func_name = annotation % DECODE_FUNC_NAME
         if hasattr(module_name, func_name):
             func = getattr(module_name, func_name)
             return func(value)
