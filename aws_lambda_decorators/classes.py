@@ -218,5 +218,5 @@ class Parameter(ValidatedParameter, BaseParameter):
         """
         if ANNOTATIONS_START in key and ANNOTATIONS_END in key:
             annotation = key[key.find(ANNOTATIONS_START) + 1:key.find(ANNOTATIONS_END)]
-            return key.replace(ANNOTATIONS_START + annotation + ANNOTATIONS_END, ""), annotation
+            return key.replace(ANNOTATIONS_START + ANNOTATIONS_END, ""), annotation
         return key, None
