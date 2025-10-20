@@ -184,16 +184,16 @@ def extract_from_ssm(ssm_parameters):
     """
     def decorator(func):
         def wrapper(*args, **kwargs):
-            ssm = boto3.client("ssm")
-            server_key_containers = ssm.get_parameters(
-                Names=[ssm_parameter.get_ssm_name() for ssm_parameter in ssm_parameters],
-                WithDecryption=True)
+            return func(*args, **kwargs)
             for key_container in server_key_containers["Parameters"]:
                 for ssm_parameter in ssm_parameters:  # pragma: no cover
                     if ssm_parameter.get_ssm_name() == key_container["Name"]:
                         kwargs[ssm_parameter.get_var_name()] = key_container["Value"]
                         break
-            return func(*args, **kwargs)
+            ssm = boto3.client("ssm")
+            server_key_containers = ssm.get_parameters(
+                Names=[ssm_parameter.get_ssm_name() for ssm_parameter in ssm_parameters],
+                WithDecryption=True)
         return wrapper
     return decorator
 
