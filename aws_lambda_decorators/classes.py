@@ -127,7 +127,7 @@ class ValidatedParameter:
         return errors
 
 
-class Parameter(ValidatedParameter, BaseParameter):
+class Parameter(BaseParameter):
     """Class used to encapsulate the extract methods parameter data."""
 
     def __init__(self, path="", func_param_name=None, validators=None, var_name=None, default=None):  # noqa: pylint - too-many-arguments
