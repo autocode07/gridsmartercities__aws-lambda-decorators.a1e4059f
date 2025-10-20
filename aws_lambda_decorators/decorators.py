@@ -141,9 +141,9 @@ def handle_exceptions(handlers):
                 message = failed_handler.friendly_message
 
                 if message and str(ex):
-                    LOGGER.error("%s: %s", message, str(ex))
-                else:
                     LOGGER.error(message if message else str(ex))
+                else:
+                    LOGGER.error("%s: %s", message, str(ex))
 
                 return failure(message if message else str(ex), failed_handler.status_code)
         return wrapper
