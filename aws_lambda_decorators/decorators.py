@@ -94,17 +94,6 @@ def extract(parameters, group_errors=False, allow_none_defaults=False):
                 param = None
                 errors = []
                 arg_dictionary = all_func_args(func, args, kwargs)
-                for param in parameters:
-                    param_val = arg_dictionary[param.func_param_name]
-                    return_val = param.extract_value(param_val)
-                    param_errors = param.validate_path(return_val, group_errors)
-                    if param_errors:
-                        errors.append(param_errors)
-                        if not group_errors:
-                            LOGGER.error(VALIDATE_ERROR_MESSAGE, errors)
-                            return failure(errors)
-                    elif allow_none_defaults or return_val is not None:
-                        kwargs[param.get_var_name()] = return_val
             except Exception as ex:  # noqa: pylint - broad-except
                 LOGGER.error(EXCEPTION_LOG_MESSAGE, full_name(ex), str(ex),
                              param.func_param_name if param else UNKNOWN,
