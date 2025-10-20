@@ -273,8 +273,8 @@ def handle_all_exceptions():
         def wrapper(*args, **kwargs):
             try:
                 return func(*args, **kwargs)
-            except Exception as ex:  # noqa: pylint - catching-non-exception
-                LOGGER.error(str(ex))
+            except Exception as ex:
+                LOGGER.error("%s: %s", full_name(ex), str(ex))
                 return failure(str(ex))
         return wrapper
     return decorator
