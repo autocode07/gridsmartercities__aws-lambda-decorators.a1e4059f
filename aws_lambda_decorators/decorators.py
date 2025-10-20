@@ -236,20 +236,6 @@ def validate(parameters, group_errors=False):
     """
     def decorator(func):
         def wrapper(*args, **kwargs):
-            try:
-                errors = []
-                arg_dictionary = all_func_args(func, args, kwargs)
-                for param in parameters:
-                    param_val = arg_dictionary[param.func_param_name]
-                    param_errors = param.validate(param_val, group_errors)
-                    if param_errors:
-                        errors.append({param.func_param_name: param_errors})
-                        if not group_errors:
-                            LOGGER.error(VALIDATE_ERROR_MESSAGE, errors)
-                            return failure(errors)
-            except Exception as ex:  # noqa: pylint - broad-except
-                LOGGER.error(EXCEPTION_LOG_MESSAGE_PATHLESS, full_name(ex), str(ex), param.func_param_name)
-                return failure(ERROR_MESSAGE)
 
             if group_errors and errors:
                 LOGGER.error(VALIDATE_ERROR_MESSAGE, errors)
