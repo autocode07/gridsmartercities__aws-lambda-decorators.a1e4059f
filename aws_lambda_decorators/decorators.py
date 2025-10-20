@@ -160,12 +160,15 @@ def log(parameters=False, response=False):
     """
     def decorator(func):
         def wrapper(*args, **kwargs):
-            if parameters:
-                LOGGER.info(PARAM_LOG_MESSAGE, args)
-            func_response = func(*args, **kwargs)
-            if response:
-                LOGGER.info(RESPONSE_LOG_MESSAGE, func_response)
-            return func_response
+            try:
+                return func(*args, **kwargs)
+            except Exception as ex:
+                for handler in handlers:
+                    if isinstance(ex, handler.exception):
+                        LOGGER.error("%s: %s", full_name(ex), str(ex))
+                        return failure(handler.friendly_message)
+                # If no handler matches, re-raise the exception
+                raise
         return wrapper
     return decorator
 
