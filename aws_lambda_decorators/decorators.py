@@ -136,16 +136,13 @@ def handle_exceptions(handlers):
         def wrapper(*args, **kwargs):
             try:
                 return func(*args, **kwargs)
-            except tuple([handler.exception for handler in handlers]) as ex:  # noqa: pylint - catching-non-exception
-                failed_handler = [handler for handler in handlers if handler.exception is type(ex)][0]
-                message = failed_handler.friendly_message
-
-                if message and str(ex):
-                    LOGGER.error("%s: %s", message, str(ex))
-                else:
-                    LOGGER.error(message if message else str(ex))
-
-                return failure(message if message else str(ex), failed_handler.status_code)
+            except Exception as ex:
+                for handler in handlers:
+                    if isinstance(ex, handler.exception):
+                        LOGGER.error("%s: %s", full_name(ex), str(ex))
+                        return failure(handler.friendly_message)
+                # If no handler found for this exception type, re-raise it
+                raise
         return wrapper
     return decorator
 
