@@ -160,11 +160,6 @@ class Parameter(ValidatedParameter, BaseParameter):
         ValidatedParameter.__init__(self, func_param_name, validators)
         BaseParameter.__init__(self, var_name)
 
-    @property
-    def path(self):
-        """Getter for the path parameter."""
-        return self._path
-
     def extract_value(self, dict_value):
         """
         Calculate and decode the value of the variable in the given path.
