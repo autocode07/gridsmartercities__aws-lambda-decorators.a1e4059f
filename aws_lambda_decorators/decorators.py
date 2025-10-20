@@ -161,11 +161,14 @@ def log(parameters=False, response=False):
     def decorator(func):
         def wrapper(*args, **kwargs):
             if parameters:
-                LOGGER.info(PARAM_LOG_MESSAGE, args)
-            func_response = func(*args, **kwargs)
+                LOGGER.info(PARAM_LOG_MESSAGE, {"args": args, "kwargs": kwargs})
+    
+            response = func(*args, **kwargs)
+    
             if response:
-                LOGGER.info(RESPONSE_LOG_MESSAGE, func_response)
-            return func_response
+                LOGGER.info(RESPONSE_LOG_MESSAGE, response)
+    
+            return response
         return wrapper
     return decorator
 
